@@ -2,41 +2,33 @@
 
 This utility encodes a URL / link into a QR code. Pre-built binaries for a [command-line interface](https://github.com/davidk/qrlink/releases) are available.
 
-## Usage 
+## Usage
 
-`$ ./qrlink https://github.com/davidk/qrlink/releases/`
+`$ ./qrlink --link https://github.com/davidk/qrlink/releases/`
 
 ### To generate a QR code image
 
-`$ ./qrlink https://github.com/davidk/qrlink/releases --imagefile releases.png`
+`$ ./qrlink --link https://github.com/davidk/qrlink/releases --imagefile releases.png`
 
 ![QR Code image](/img/releases.png)
 
 ### More options
 
-```bash
-USAGE:
-    qrlink [ https://example.com | --ask ] [ --imagefile (output_name.png) --scale 10 |
-    --svg | --svgfile (output_name.svg) ]
+```
+Encode a link as a scannable QR code
 
-FLAGS:
-        --svg        Emit the QR code as an SVG (to standard output)
-    -a, --ask        Ask for URL/link instead of getting it through the command-line
-    -h, --help       Prints help information
-    -V, --version    Prints version information
+Usage: qrlink [OPTIONS]
 
-OPTIONS:
-        --scale <scale>             QR code scaling factor. Applies to imagefile 
-                                    output only. [default: 10]
-        --quietzone <quiet_zone>    QR code: The size of the quiet zone/border to 
-                                    apply to the final QR code [default: 2]
-        --imagefile <image_file>    The name of the file to save to (e.g. --imagefile qr.png). 
-                                    Formats: [png, jpg, bmp]
-        --svgfile <svg_file>        Save the QR code to a file (SVG formatted)
-
-ARGS:
-    <link>    URL (or text) to convert to a QR code
-
+Options:
+  -l, --link <LINK>            URL (or text) to convert to a QR code
+      --scale <SCALE>          QR code scaling factor. Applies to imagefile output only [default: 10]
+      --quietzone <QUIETZONE>  QR code: The size of the quiet zone/border to apply to the final QR code [default: 2]
+      --imagefile <IMAGEFILE>  The name of the file to save to (e.g. --imagefile qr.png). Formats: [png, jpg, bmp]
+      --svg                    Emit the QR code as an SVG (to standard output)
+      --svgfile <SVGFILE>      Save the QR code to a file (SVG formatted)
+  -a, --ask                    Ask for URL/link instead of getting it through the command-line
+  -h, --help                   Print help
+  -V, --version                Print version
 ```
 
 #### Building
