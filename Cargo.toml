@@ -2,7 +2,7 @@
 name = "qrlink"
 version = "0.0.3"
 authors = ["davidk"]
-edition = "2018"
+edition = "2021"
 license = "MIT"
 description = "Generate QR codes for links"
 repository = "https://github.com/davidk/qrlink"
@@ -10,6 +10,6 @@ readme = "README.md"
 
 [dependencies]
 qrcodegen = "1.8.0"
-image = "0.23.13"
-imageproc = "0.22.0"
-clap = "2.32.0"
+image = "0.25"
+imageproc = "0.25"
+clap = { version = "4.5", features = ["derive"] }

@@ -1,11 +1,7 @@
-extern crate qrcodegen;
-
 pub mod methods {
     use qrcodegen::QrCode;
 
-    use std::convert::TryInto;
-
-    use image::{ImageBuffer, LumaA};
+    use image::{ImageBuffer, Luma};
     use imageproc::{drawing::draw_filled_rect_mut, rect::Rect};
 
     /// returns an ImageBuffer<> that can be saved using save_image(), or passed on
@@ -21,40 +17,34 @@ pub mod methods {
         qrcode: &QrCode,
         scale: i32,
         border_size: i32,
-    ) -> ImageBuffer<LumaA<u8>, Vec<u8>> {
+    ) -> ImageBuffer<Luma<u8>, Vec<u8>> {
         let new_qr_size = qrcode.size() * scale;
 
-        // --- Initialize to a white canvas with the alpha layer pre-set ---
+        // --- Initialize to a white canvas ---
         let mut image = ImageBuffer::from_pixel(
-            (new_qr_size + border_size * 2).try_into().unwrap(),
-            (new_qr_size + border_size * 2).try_into().unwrap(),
-            LumaA([255, 255]),
+            (new_qr_size + border_size * 2) as u32,
+            (new_qr_size + border_size * 2) as u32,
+            Luma([255u8]),
         );
 
         // --- Draw QR w/scale ---
         for y in 0..new_qr_size {
             for x in 0..new_qr_size {
-                if qrcode.get_module(x, y) {
-                    draw_filled_rect_mut(
-                        &mut image,
-                        Rect::at(
-                            (x * scale) + border_size as i32,
-                            (y * scale) + border_size as i32,
-                        )
-                        .of_size(scale as u32, scale as u32),
-                        LumaA([0, 255]),
-                    );
+                let color = if qrcode.get_module(x, y) {
+                    Luma([0u8])
                 } else {
-                    draw_filled_rect_mut(
-                        &mut image,
-                        Rect::at(
-                            (x * scale) + border_size as i32,
-                            (y * scale) + border_size as i32,
-                        )
-                        .of_size(scale as u32, scale as u32),
-                        LumaA([255, 255]),
-                    );
-                }
+                    Luma([255u8])
+                };
+
+                draw_filled_rect_mut(
+                    &mut image,
+                    Rect::at(
+                        (x * scale) + border_size,
+                        (y * scale) + border_size,
+                    )
+                    .of_size(scale as u32, scale as u32),
+                    color,
+                );
             }
         }
 
@@ -67,13 +57,10 @@ pub mod methods {
     ///
     /// * save_file: file path to save the image into. ImageBuffer only supports jpeg and png extensions.
     pub fn save_image(
-        image: &ImageBuffer<LumaA<u8>, Vec<u8>>,
+        image: &ImageBuffer<Luma<u8>, Vec<u8>>,
         save_file: String,
     ) -> Result<(), image::ImageError> {
-        match image.save(save_file) {
-            Ok(()) => Ok(()),
-            Err(err) => Err(err),
-        }
+        image.save(save_file)
     }
 
     /// returns a QR code that can be interpreted by an SVG reader

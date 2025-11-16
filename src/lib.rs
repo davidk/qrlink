@@ -1,13 +1,11 @@
 /// qrlink
 /// A crate to transform a link into a scannable QR code
-extern crate image;
-extern crate qrcodegen;
 mod exporters;
 
 /// URL QR code generator
 use std::error;
 
-use image::{ImageBuffer, LumaA};
+use image::{ImageBuffer, Luma};
 use qrcodegen::{QrCode, QrCodeEcc};
 
 use crate::exporters::methods::{
@@ -16,10 +14,8 @@ use crate::exporters::methods::{
 };
 
 pub fn encode(url: Option<&str>) -> Result<QrCode, Box<dyn error::Error>> {
-    match QrCode::encode_text(url.unwrap(), QrCodeEcc::Low) {
-        Ok(qr) => Ok(qr),
-        Err(e) => Err(e.into()),
-    }
+    let text = url.ok_or("URL is required")?;
+    QrCode::encode_text(text, QrCodeEcc::Low).map_err(Into::into)
 }
 
 /// generates a qrcode that is printed to a terminal/console for quick scanning
@@ -75,7 +71,7 @@ pub fn make_image(
     qrcode: &QrCode,
     scale: i32,
     border_size: i32,
-) -> ImageBuffer<LumaA<u8>, Vec<u8>> {
+) -> ImageBuffer<Luma<u8>, Vec<u8>> {
     make_image_export(qrcode, scale, border_size)
 }
 
@@ -93,7 +89,7 @@ pub fn make_svg(qrcode: &QrCode) -> String {
 ///
 /// * save_file: file path to save the image into
 pub fn save_image(
-    image: &ImageBuffer<LumaA<u8>, Vec<u8>>,
+    image: &ImageBuffer<Luma<u8>, Vec<u8>>,
     save_file: String,
 ) -> Result<(), image::ImageError> {
     save_image_export(image, save_file)
@@ -106,14 +102,10 @@ pub fn save_image(
 #[derive(Debug, Clone)]
 pub struct FormatError(String);
 
-impl std::error::Error for FormatError {
-    fn description(&self) -> &str {
-        &self.0
-    }
-}
+impl std::error::Error for FormatError {}
 
 impl std::fmt::Display for FormatError {
-    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
-        f.write_str(&self.0)
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.0)
     }
 }
