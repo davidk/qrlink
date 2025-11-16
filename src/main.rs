@@ -51,7 +51,8 @@ fn main() {
             .expect("Failed to read URL/link ...");
         input.trim().to_string()
     } else {
-        args.link.expect("Link is required when --ask is not provided")
+        args.link
+            .expect("Link is required when --ask is not provided")
     };
 
     let encoding = match qrlink::encode(Some(&link)) {
@@ -87,7 +88,10 @@ fn main() {
         };
 
         println!("Generating QR code ..");
-        println!("Parameters: scale {} + quiet zone: {} ", args.scale, args.quietzone);
+        println!(
+            "Parameters: scale {} + quiet zone: {} ",
+            args.scale, args.quietzone
+        );
 
         let image = qrlink::make_image(&encoding, args.scale, args.quietzone);
         match qrlink::save_image(&image, image_file.clone()) {

@@ -38,11 +38,8 @@ pub mod methods {
 
                 draw_filled_rect_mut(
                     &mut image,
-                    Rect::at(
-                        (x * scale) + border_size,
-                        (y * scale) + border_size,
-                    )
-                    .of_size(scale as u32, scale as u32),
+                    Rect::at((x * scale) + border_size, (y * scale) + border_size)
+                        .of_size(scale as u32, scale as u32),
                     color,
                 );
             }

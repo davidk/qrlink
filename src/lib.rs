@@ -22,6 +22,7 @@ pub fn encode(url: Option<&str>) -> Result<QrCode, Box<dyn error::Error>> {
 /// parameters:
 /// - qrcode: encoded qrcode
 /// - quiet_zone: the border size to apply to the QR code (created with ASCII_BL_BLOCK)
+///
 /// result:
 /// - this prints a block of text directly to the console
 pub fn console_qr(qrcode: &QrCode, quiet_zone: i32) {
@@ -67,11 +68,7 @@ pub fn console_qr(qrcode: &QrCode, quiet_zone: i32) {
     }
 }
 
-pub fn make_image(
-    qrcode: &QrCode,
-    scale: i32,
-    border_size: i32,
-) -> ImageBuffer<Luma<u8>, Vec<u8>> {
+pub fn make_image(qrcode: &QrCode, scale: i32, border_size: i32) -> ImageBuffer<Luma<u8>, Vec<u8>> {
     make_image_export(qrcode, scale, border_size)
 }
 
